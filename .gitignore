@@ -1,0 +1,17 @@
+# Gradle
+.gradle
+build/
+
+# IntelliJ IDEA
+.idea/
+*.iws
+*.iml
+*.ipr
+out/
+
+# macOS
+.DS_Store
+
+# Kotlin
+*.kotlin_module
+*.kotlin_builtins

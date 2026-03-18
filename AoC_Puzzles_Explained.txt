@@ -1,0 +1,51 @@
+Advent of Code 2021 - Puzzle Overview
+==========================================
+
+Day 1 - Sonar Sweep
+--------------------
+The puzzle gives us a list of ocean depth measurements taken by a submarine sonar.
+
+Part A: Count how many times the depth increases compared to the previous reading.
+For example: 199, 200, 208, 210, 200 → depth increased 3 times (the drop to 200 doesn't count).
+
+Part B: Instead of comparing individual readings, we compare sums of every 3 consecutive
+readings (a sliding window). This smooths out small noise in the data. Again, count how
+many times the windowed sum increases.
+
+My solution uses Kotlin's zipWithNext() to compare neighbours, and windowed(3) for Part B.
+Results: Part A = 1692, Part B = 1724
+
+
+Day 2 - Dive!
+--------------
+The puzzle gives a list of navigation commands for the submarine:
+"forward X", "down X", or "up X".
+
+Part A: Simple movement. Forward moves horizontal position, down/up changes depth directly.
+Multiply final horizontal position by final depth.
+
+Part B: The rules change. Down and up now adjust an "aim" value instead of depth directly.
+When we go forward, depth changes by (aim × distance). This models how a real submarine
+actually angles itself to dive or rise.
+
+My solution reads each command, splits it into direction and value, and uses a when
+expression to handle each case. Results: Part A = 1660158, Part B = 1604592846
+
+
+Day 3 - Binary Diagnostic
+--------------------------
+The puzzle gives a list of binary numbers (strings of 0s and 1s) from the submarine's
+diagnostic report.
+
+Part A: Find the gamma rate (most common bit at each position) and epsilon rate (opposite).
+Multiply them together to get the power consumption.
+
+Part B: Narrow down the list using a filtering process. For the oxygen rating, repeatedly
+keep only numbers where the current bit matches the most common bit, until one number is left.
+For the CO2 rating, we do the opposite (least common bit). Multiply the two final numbers.
+
+My solution uses a recursive filterData function for Part B that keeps calling itself
+with a smaller list until only one number remains.
+Results: Part A = 1092896, Part B = 4672151
+
+
